@@ -3,10 +3,10 @@ import { buildContentPrompt, buildTitlePrompt } from "./prompts";
 import type { GeneratedPost, Category } from "./types";
 
 // Models to try in order of preference.
-// gemini-2.5-flash is scheduled to shut off in December 2026; once it does it returns 404 and the
-// loop below moves on to the next model automatically. gemini-3.5-flash was returning 503
-// ("high demand") on 2026-11-17, so the proven model goes first and the newer ones follow.
-const MODELS = ["gemini-2.5-flash", "gemini-3.5-flash", "gemini-3.6-flash"];
+// 2026-12-08: gemini-2.5-flash passed its 2026-12-01 retirement date (Google now quietly serves it
+// with a lite model), so gemini-3.8-flash leads. If a model 404s or 503s, the loop below moves on.
+// gemini-3.5-flash returned 503 ("high demand") on 2026-11-17, so it stays last.
+const MODELS = ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash"];
 
 // Abort a hung request instead of waiting forever (one run sat for 5 minutes then crashed).
 const REQUEST_TIMEOUT_MS = 120_000;
